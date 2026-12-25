@@ -1,0 +1,48 @@
+HƯỚNG DẪN ĐƯA WEBSITE THIỆP CƯỚI LÊN HOSTING TENTEN (tên miền thiepcuoitan.io.vn)
+=====================================================================================
+
+A. CHUẨN BỊ
+-----------
+1. Mua tên miền thiepcuoitan.io.vn KÈM gói HOSTING (Linux / cPanel) tại tenten.vn.
+   - Tên miền .vn phải khai báo & xác thực CCCD khi Tenten yêu cầu, nếu không sẽ bị tạm ngưng.
+   - Gói hosting nên có từ 1 GB dung lượng trở lên (thư mục nhạc có sẵn khoảng 140 MB).
+2. Tenten gửi email thông tin đăng nhập cPanel (địa chỉ, tên đăng nhập, mật khẩu).
+   Nếu mua tên miền và hosting cùng Tenten thì tên miền thường đã được gắn sẵn vào hosting.
+
+B. TẢI WEBSITE LÊN
+------------------
+1. Đăng nhập cPanel → mở "File Manager" (Quản lý tập tin) → vào thư mục public_html.
+2. Xoá các file mặc định Tenten để sẵn trong public_html (vd: index.html, default.php…), nếu có.
+3. Bấm "Upload" → chọn file thiep-cuoi.zip → chờ tải xong.
+4. Quay lại File Manager, bấm chuột phải vào thiep-cuoi.zip → "Extract" (Giải nén).
+5. Giải nén ra thư mục thiep-cuoi. Mở thư mục đó, chọn TẤT CẢ (Select All)
+   → "Move" (Di chuyển) sang /public_html → rồi xoá thư mục thiep-cuoi trống và file zip.
+   Kết quả: index.html, thiep.html, rg.php, go.php, .htaccess, assets… nằm NGAY trong public_html.
+   (File .htaccess bị ẩn: bấm "Settings" góc phải → tích "Show Hidden Files" để thấy.)
+6. NHỚ chép đè lại file assets/cau-hinh.js của bạn (có Cloudinary đã điền) nếu bản zip này
+   chưa có thông tin đó.
+
+C. BẬT HTTPS (Ổ KHOÁ) MIỄN PHÍ
+-----------------------------
+1. Trong cPanel tìm "SSL/TLS Status" hoặc "Let's Encrypt" / "AutoSSL" → bấm "Run AutoSSL"
+   (hoặc "Issue") cho thiepcuoitan.io.vn và www.thiepcuoitan.io.vn.
+2. Khi đã có ổ khoá: mở file .htaccess trong public_html → bỏ dấu # ở đầu 2 dòng
+       # RewriteCond %{HTTPS} off
+       # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+   → Lưu. Từ giờ web luôn mở bằng https.
+
+D. LINK RÚT GỌN thiepcuoitan.io.vn/abc123
+------------------------------------------
+Không cần cài thêm gì. Khi khách bấm "✂️ Rút gọn link tự động" trên website,
+link ngắn sẽ có dạng https://thiepcuoitan.io.vn/abc123
+- Các link ngắn được lưu trong thư mục public_html/data (tự tạo, đã khoá, người ngoài không xem được).
+- KHÔNG xoá thư mục data – xoá là mọi link ngắn đã gửi khách sẽ không mở được nữa.
+- Khi cập nhật website lần sau: chỉ chép đè các file mới, đừng xoá thư mục data.
+- Nếu nút báo lỗi "Hosting chưa cho ghi vào thư mục data": trong File Manager tạo thư mục
+  data trong public_html, chuột phải → "Change Permissions" → đặt 755.
+- Mở thử trên máy tính (chưa đưa lên hosting) thì nút sẽ dùng is.gd như trước – bình thường.
+
+E. KIỂM TRA
+-----------
+1. Mở https://thiepcuoitan.io.vn → trang tạo thiệp hiện ra.
+2. Tạo 1 thiệp → "Tạo link thiệp" → "✂️ Rút gọn link tự động" → bấm "Mở thử" → phải mở đúng thiệp.

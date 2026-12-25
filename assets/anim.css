@@ -1,0 +1,85 @@
+/* ===== Hiệu ứng chuyển động tuỳ chọn (kiểu Canva) – dùng chung cho thiệp & trình tạo ===== */
+/* --- CHỮ: cả khối --- */
+@keyframes ta-fade{from{opacity:0}}
+@keyframes ta-rise{from{opacity:0;transform:translateY(40px)}}
+@keyframes ta-pan{from{opacity:0;transform:translateX(-60px)}}
+@keyframes ta-drop{from{opacity:0;transform:translateY(-46px)}}
+@keyframes ta-pop{0%{opacity:0;transform:scale(.35)}55%{opacity:1;transform:scale(1.12)}78%{transform:scale(.96)}100%{transform:none}}
+@keyframes ta-zoom{from{opacity:0;transform:scale(1.7);filter:blur(6px)}}
+@keyframes ta-blur{from{opacity:0;filter:blur(18px);transform:scale(1.05)}}
+@keyframes ta-wipe{from{clip-path:inset(-30% 100% -30% -10%)}to{clip-path:inset(-30% -10% -30% -10%)}}
+@keyframes ta-reveal{from{opacity:.2;transform:translateY(26px);clip-path:inset(100% -10% -40% -10%)}to{clip-path:inset(-40% -10% -40% -10%)}}
+@keyframes ta-merge{from{opacity:0;letter-spacing:.7em;filter:blur(4px)}}
+@keyframes ta-flicker{0%{opacity:0}12%{opacity:1}18%{opacity:.15}30%{opacity:1}36%{opacity:.35}48%,100%{opacity:1}}
+@keyframes ta-skew{from{opacity:0;transform:translateX(-50px) skewX(-28deg)}}
+@keyframes ta-glow{0%{opacity:0;filter:blur(8px) brightness(2.2)}60%{opacity:1;filter:blur(0) brightness(1.5)}}
+@keyframes ta-breathe{50%{transform:scale(1.045)}}
+/* --- CHỮ: từng từ / từng ký tự --- */
+@keyframes tw-ascend{from{opacity:0;transform:translateY(.9em) rotate(5deg)}}
+@keyframes tw-bounce{0%{opacity:0;transform:translateY(-1.1em)}55%{opacity:1;transform:translateY(.12em)}75%{transform:translateY(-.06em)}100%{transform:none}}
+@keyframes tw-flip{from{opacity:0;transform:perspective(400px) rotateX(-95deg)}}
+@keyframes tc-type{from{opacity:0}to{opacity:1}}
+@keyframes tc-tumble{from{opacity:0;transform:translateY(-.7em) rotate(-120deg) scale(.3)}}
+@keyframes tc-wave{0%{opacity:0;transform:translateY(.8em)}60%{opacity:1;transform:translateY(-.12em)}100%{transform:none}}
+@keyframes tc-spark{0%{opacity:0;transform:scale(0);filter:blur(4px)}60%{opacity:1;transform:scale(1.35);text-shadow:0 0 12px currentColor}100%{transform:none}}
+@keyframes tc-fall{0%{opacity:0;transform:translateY(-1.4em) rotate(18deg)}70%{opacity:1;transform:translateY(.08em)}100%{transform:none}}
+
+/* --- KHUNG / ẢNH / NỘI DUNG --- */
+@keyframes ba-fade{from{opacity:0}}
+@keyframes ba-rise{from{opacity:0;transform:translateY(70px)}}
+@keyframes ba-zoom{from{opacity:0;transform:scale(.72)}}
+@keyframes ba-zoomout{from{opacity:0;transform:scale(1.28);filter:blur(4px)}}
+@keyframes ba-flip{from{opacity:0;transform:perspective(1000px) rotateX(-80deg);transform-origin:50% 0}to{transform-origin:50% 0}}
+@keyframes ba-swing{0%{opacity:0;transform:rotate(-14deg);transform-origin:50% 0}50%{opacity:1;transform:rotate(6deg);transform-origin:50% 0}75%{transform:rotate(-3deg);transform-origin:50% 0}100%{transform:none;transform-origin:50% 0}}
+@keyframes ba-slide{from{opacity:0;transform:translateX(var(--sx,-90px))}}
+@keyframes ba-drop{0%{opacity:0;transform:translateY(-90px)}60%{opacity:1;transform:translateY(10px)}80%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes ba-rotate{from{opacity:0;transform:rotate(-14deg) scale(.82)}}
+@keyframes ba-unfold{from{clip-path:inset(50% -20px 50% -20px)}to{clip-path:inset(-40px -40px -40px -40px)}}
+@keyframes ba-curtain{from{clip-path:inset(-40px 50% -40px 50%)}to{clip-path:inset(-40px -40px -40px -40px)}}
+@keyframes ba-blur{from{opacity:0;filter:blur(16px);transform:scale(1.06)}}
+@keyframes ba-pop{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.05)}100%{transform:none}}
+@keyframes ba-float{50%{transform:translateY(-8px)}}
+@keyframes ba-tilt{from{opacity:0;transform:perspective(900px) rotateY(35deg) translateX(40px)}}
+
+/* ===== áp dụng trong thiệp (body[data-ta] / body[data-ba]) ===== */
+body[data-ta] .xt,body[data-ba] .xb{opacity:1;transform:none;filter:none;transition:none;-webkit-mask-image:none;mask-image:none}
+body:is(:not(.preview),.replay)[data-ta] .xt:not(.in):not(.xsplit),
+body:is(:not(.preview),.replay)[data-ta] .xsplit:not(.in) :is(.xw,.xc),
+body:is(:not(.preview),.replay)[data-ba] .xb:not(.in){opacity:0}
+body:is(:not(.preview),.replay) .xt.in{animation:var(--tan) 1.15s cubic-bezier(.16,1,.3,1) var(--d,0ms) backwards}
+body:is(:not(.preview),.replay) .xb.in{animation:var(--ban) 1.2s cubic-bezier(.16,1,.3,1) var(--d,0ms) backwards}
+.xw,.xc{display:inline-block;white-space:pre}
+.xwd{display:inline-block;white-space:nowrap}
+.names .amp:is(.xw,.xc){display:block}
+body:is(:not(.preview),.replay) .xsplit.in{animation:none}
+body:is(:not(.preview),.replay) .xsplit.in .xw{animation:var(--twn) .9s cubic-bezier(.2,1.1,.3,1) calc(var(--d,0ms) + var(--i) * 95ms) backwards}
+body:is(:not(.preview),.replay) .xsplit.in .xc{animation:var(--tcn) .7s cubic-bezier(.2,1.2,.3,1) calc(var(--d,0ms) + var(--i) * var(--cs,42ms)) backwards}
+body[data-ta=fade]{--tan:ta-fade}body[data-ta=rise]{--tan:ta-rise}body[data-ta=pan]{--tan:ta-pan}body[data-ta=drop]{--tan:ta-drop}
+body[data-ta=pop]{--tan:ta-pop}body[data-ta=zoom]{--tan:ta-zoom}body[data-ta=blur]{--tan:ta-blur}body[data-ta=wipe]{--tan:ta-wipe}
+body[data-ta=reveal]{--tan:ta-reveal}body[data-ta=merge]{--tan:ta-merge}body[data-ta=flicker]{--tan:ta-flicker}body[data-ta=skew]{--tan:ta-skew}
+body[data-ta=glow]{--tan:ta-glow}body[data-ta=breathe]{--tan:ta-fade}
+body[data-ta=ascend]{--twn:tw-ascend;--tan:ta-rise}body[data-ta=bounce]{--twn:tw-bounce;--tan:ta-drop}body[data-ta=flipw]{--twn:tw-flip;--tan:ta-fade}
+body[data-ta=type]{--tcn:tc-type;--cs:65ms;--tan:ta-fade}body[data-ta=tumble]{--tcn:tc-tumble;--tan:ta-pop}body[data-ta=wave]{--tcn:tc-wave;--tan:ta-rise}
+body[data-ta=spark]{--tcn:tc-spark;--tan:ta-glow}body[data-ta=fall]{--tcn:tc-fall;--tan:ta-drop}
+body[data-ta=type] .xsplit.in .xc{animation-duration:.05s;animation-timing-function:steps(1)}
+body:is(:not(.preview),.replay)[data-ta=breathe] .xt.in:is(.names,h1){animation:ta-fade 1.2s var(--d,0ms) backwards,ta-breathe 3.6s ease-in-out 1.4s infinite}
+body[data-ta=none] .xt,body[data-ba=none] .xb{opacity:1!important;animation:none!important}
+body[data-ba=fade]{--ban:ba-fade}body[data-ba=rise]{--ban:ba-rise}body[data-ba=zoom]{--ban:ba-zoom}body[data-ba=zoomout]{--ban:ba-zoomout}
+body[data-ba=flip]{--ban:ba-flip}body[data-ba=swing]{--ban:ba-swing}body[data-ba=slide]{--ban:ba-slide}body[data-ba=drop]{--ban:ba-drop}
+body[data-ba=rotate]{--ban:ba-rotate}body[data-ba=unfold]{--ban:ba-unfold}body[data-ba=curtain]{--ban:ba-curtain}body[data-ba=blur]{--ban:ba-blur}
+body[data-ba=pop]{--ban:ba-pop}body[data-ba=tilt]{--ban:ba-tilt}body[data-ba=float]{--ban:ba-rise}
+body:is(:not(.preview),.replay)[data-ba=float] .xb.in{animation:ba-rise 1.2s cubic-bezier(.16,1,.3,1) var(--d,0ms) backwards,ba-float 4.5s ease-in-out calc(var(--d,0ms) + 1.3s) infinite}
+
+/* ===== ô xem thử trong trình tạo thiệp ===== */
+.anims{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ach{border:2px solid var(--line,#e6dcd3);border-radius:12px;background:#fff;cursor:pointer;padding:10px 6px 8px;font-family:inherit;text-align:center;transition:.15s;overflow:hidden}
+.ach:hover{border-color:#c9a98f}
+.ach.on{border-color:var(--brand,#7a1d2e);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand,#7a1d2e) 15%,transparent)}
+.ach .dm{display:flex;align-items:center;justify-content:center;height:46px;font:600 25px/1 'Playfair Display',serif;color:var(--brand,#7a1d2e);perspective:400px}
+.ach .dm .d2{display:inline-block;font-size:17px;white-space:nowrap}
+.ach .dm .bx{width:44px;height:32px;border-radius:7px;background:linear-gradient(135deg,var(--brand,#7a1d2e),#d79a7c);box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.ach small{display:block;font-size:11.5px;color:#5a4a44;margin-top:4px;line-height:1.25}
+.ach:is(:hover,.on) .dm>.d1{animation:var(--tan,none) 1.15s cubic-bezier(.16,1,.3,1) infinite}
+.ach:is(:hover,.on) .dm .xw{animation:var(--twn) .9s cubic-bezier(.2,1.1,.3,1) calc(var(--i) * 120ms) infinite}
+.ach:is(:hover,.on) .dm .xc{animation:var(--tcn) .8s cubic-bezier(.2,1.2,.3,1) calc(var(--i) * 110ms) infinite}
+.ach:is(:hover,.on) .dm .bx{animation:var(--ban,none) 1.3s cubic-bezier(.16,1,.3,1) infinite}

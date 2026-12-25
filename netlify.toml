@@ -1,0 +1,6 @@
+# Netlify: chuyển tiếp nút "Rút gọn tự động" sang TinyURL (dự phòng cho file _redirects)
+[[redirects]]
+  from = "/api/tinyurl"
+  to = "https://tinyurl.com/api-create.php"
+  status = 200
+  force = true

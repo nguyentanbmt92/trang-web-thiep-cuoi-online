@@ -1,0 +1,6 @@
+Ảnh chất liệu thật – nguồn Unsplash (Unsplash License: miễn phí, dùng thương mại, không bắt buộc ghi nguồn)
+- voan-xam.jpg   : team voyas – https://unsplash.com/photos/bvHWrljtz8U (nếp vải, đã chuyển thành voan ngà)
+- giay-nga.jpg, giay-xam.jpg : Olga Thelavart – https://unsplash.com/photos/vS3idIiYxX0
+- son-do.jpg     : Zoshua Colah – https://unsplash.com/photos/RDO12FpEOzE
+- kim-tuyen.jpg, dinh-luoi.png : Katie Harp – https://unsplash.com/photos/4OhNPtco7o8
+Con dấu sáp: vẽ 3D bằng code (assets/sap-3d.js), không dùng ảnh.

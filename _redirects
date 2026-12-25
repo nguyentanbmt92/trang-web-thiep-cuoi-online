@@ -1,0 +1,2 @@
+# Netlify: chuyển tiếp yêu cầu rút gọn link sang TinyURL (để trình duyệt không chặn)
+/api/tinyurl  https://tinyurl.com/api-create.php  200

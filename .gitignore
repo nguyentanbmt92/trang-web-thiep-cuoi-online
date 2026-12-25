@@ -1,0 +1,12 @@
+# ảnh chụp xem trước (chỉ để xem, không phải mã nguồn website)
+xem-truoc-*
+# bí mật, gói cài đặt, bản dựng
+.env
+.env.*
+node_modules/
+.wrangler/
+dist/
+*.zip
+data/
+.DS_Store
+Thumbs.db

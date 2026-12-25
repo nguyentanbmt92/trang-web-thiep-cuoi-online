@@ -1,0 +1,72 @@
+BẬT LINK RÚT GỌN RIÊNG TRÊN CLOUDFLARE PAGES (miễn phí)
+=========================================================
+Kết quả: nút "✂️ Rút gọn link tự động" tạo link dạng https://ten-du-an.pages.dev/aB3xYz
+(sau này gắn tên miền thiepcuoitan.io.vn vào Cloudflare → link thành thiepcuoitan.io.vn/aB3xYz)
+
+1. TẠO KHO LƯU LINK (làm 1 lần)
+   Cloudflare Dashboard → menu trái "Storage & Databases" → "KV" (Workers KV)
+   → "Create" / "Create a namespace" → đặt tên: thiep-links → Add.
+
+2. GẮN KHO VÀO WEBSITE (làm 1 lần)
+   Workers & Pages → bấm vào dự án website thiệp → "Settings" → "Bindings" (hoặc "Functions"
+   → "KV namespace bindings") → "Add" → chọn "KV namespace":
+       Variable name:  LINKS          ← gõ đúng chữ in hoa này
+       KV namespace:   thiep-links
+   → Save. (Nếu có 2 tab Production / Preview thì gắn cho Production.)
+
+3. ĐƯA LẠI WEBSITE LÊN
+   Deployments → "Create deployment" / "Upload assets" → tải lên thư mục website mới
+   (có file _worker.js). Bước 2 chỉ có hiệu lực từ lần tải lên SAU khi gắn.
+
+4. KIỂM TRA
+   Mở website → tạo thiệp → "Tạo link thiệp" → "✂️ Rút gọn link tự động"
+   → link phải có dạng ten-du-an.pages.dev/xxxxxx → bấm "Mở thử" → mở đúng thiệp.
+   Nếu vẫn ra is.gd/... → kiểm tra lại bước 2 (tên biến phải là LINKS) và bước 3.
+
+GẮN TÊN MIỀN RIÊNG SAU NÀY (khi đã mua thiepcuoitan.io.vn)
+   Dự án → "Custom domains" → "Set up a custom domain" → gõ thiepcuoitan.io.vn → làm theo
+   hướng dẫn (đổi nameserver ở Tenten sang 2 nameserver Cloudflare đưa). Link ngắn cũ dạng
+   .pages.dev vẫn chạy; link mới sẽ là thiepcuoitan.io.vn/xxxxxx.
+
+Gói miễn phí KV: 100.000 lượt mở link/ngày và 1.000 lượt tạo link/ngày – thừa cho tiệm.
+Không xoá kho thiep-links – xoá là mọi link ngắn đã gửi khách sẽ không mở được.
+
+
+=========================================================
+BẬT "TỰ ĐỘNG LƯU XÁC NHẬN THAM DỰ" (RSVP) – miễn phí, làm 1 lần
+=========================================================
+Kết quả: khách bấm "Gửi xác nhận" trên thiệp là lưu ngay (không phải mở Zalo, không phải dán).
+Cô dâu chú rể mở "Link xem danh sách khách xác nhận" (mục 13 trong trình tạo thiệp, và trong
+bảng "Tạo link thiệp") để xem: ai đến, bao nhiêu người, nhà trai/nhà gái, lời chúc, tải file Excel.
+
+1. TẠO KHO DỮ LIỆU
+   Cloudflare Dashboard → menu trái "Storage & Databases" → "D1 SQL Database"
+   → "Create" / "Create database" → đặt tên: thiep-rsvp → Create.
+   (Không cần tạo bảng hay gõ lệnh gì – website tự tạo ở lần đầu khách gửi.)
+
+2. GẮN KHO VÀO WEBSITE
+   Workers & Pages → dự án thiepcuoitan → "Settings" → "Bindings" → "Add" → chọn "D1 database":
+       Variable name:  DB            ← gõ đúng 2 chữ in hoa này
+       D1 database:    thiep-rsvp
+   → Save. (Nếu có 2 tab Production / Preview thì gắn cho Production.)
+
+3. ĐƯA LẠI WEBSITE LÊN (Create deployment → tải thư mục website mới).
+   Bước 2 chỉ có hiệu lực từ lần tải lên SAU khi gắn.
+
+4. KIỂM TRA
+   Mở thiepcuoitan.io.vn/api/rsvp/status → thấy {"ok":true} là đã bật.
+   ({"ok":false} → xem lại bước 2: tên biến phải là DB, rồi làm lại bước 3.)
+   Trong trình tạo thiệp, mục 13 không còn dòng cảnh báo vàng "Website chưa bật kho lưu".
+
+Gói miễn phí D1: 100.000 lượt ghi/ngày, 5 triệu lượt đọc/ngày, 5 GB – thừa cho tiệm.
+Không xoá kho thiep-rsvp – xoá là mất toàn bộ danh sách khách của mọi thiệp.
+Chưa bật kho: thiệp vẫn chạy bình thường, khách gửi sẽ chuyển sang Zalo / sao chép như trước.
+
+
+=========================================================
+TÊN LINK RIÊNG (vd: thiepcuoitan.io.vn/thuthuy&vantan)
+=========================================================
+Dùng chung kho KV "LINKS" ở phần RÚT GỌN LINK phía trên – đã gắn LINKS là dùng được ngay.
+Trong bảng "Tạo link thiệp" → mục "🔗 Đặt tên link riêng" → gõ tên (tự bỏ dấu) → tự kiểm tra trùng
+→ "Tạo link với tên này". Sửa thiệp xong, tạo lại link và bấm lại nút này (trên cùng máy) → tên cũ
+mở nội dung mới. Người khác không chiếm được tên đã có.

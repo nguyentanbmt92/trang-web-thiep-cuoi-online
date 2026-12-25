@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Danh sách khách xác nhận</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f9;--card:#fff;--ink:#1d2a44;--muted:#59657e;--line:#e3e8f2;--accent:#2a66e8;--accent2:#2a5fe6;--soft:#e6efff;--yes:#16a34a;--yes-bg:#e8f7ee;--no:#c2410c;--no-bg:#fdf0e8;--r:16px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 'Be Vietnam Pro',system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+header img{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none}
+header h1{font-size:18px;margin:0;line-height:1.25}
+header p{margin:0;color:var(--muted);font-size:13px}
+.couple{font-family:'Great Vibes',cursive;font-size:34px;color:var(--accent2);text-align:center;margin:4px 0 14px;line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.st{background:var(--card);border-radius:var(--r);padding:12px 12px 10px;box-shadow:0 1px 2px rgba(29,42,68,.05);border:1px solid var(--line)}
+.st b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.st span{font-size:12px;color:var(--muted)}
+.st.y b{color:var(--yes)}.st.n b{color:var(--no)}
+.st small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input{flex:1 1 220px;min-width:0;height:42px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
+.bar input:focus{outline:2px solid var(--soft);border-color:var(--accent)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{height:42px;padding:0 16px;border-radius:12px;border:0;background:linear-gradient(135deg,#5aa0ff,#2f7bf6 55%,#2a5fe6);color:#fff;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn:disabled{opacity:.6}
+.list{display:grid;gap:10px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.it h3{margin:0;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.tg{font-size:12px;padding:2px 9px;border-radius:99px;background:#f2f4f9;color:var(--muted)}
+.tg.y{background:var(--yes-bg);color:var(--yes);font-weight:600}.tg.n{background:var(--no-bg);color:var(--no);font-weight:600}
+.wish{grid-column:1/-1;margin:4px 0 0;padding:8px 12px;background:#f7f9fd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.tm{font-size:12px;color:var(--muted);white-space:nowrap;align-self:start}
+.del{grid-column:2;justify-self:end;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:2px 0;text-decoration:underline}
+.empty,.err{background:var(--card);border:1px dashed #c9d3e6;border-radius:var(--r);padding:28px 18px;text-align:center;color:var(--muted)}
+.err{border-style:solid;border-color:#f3c9b5;background:#fff8f4;color:#8a3a12}
+.empty b,.err b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.err b{color:#8a3a12}
+.tip{font-size:12.5px;color:var(--muted);margin:16px 2px 0;text-align:center}
+.upd{font-size:12px;color:var(--muted);margin:-4px 2px 10px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .btn{flex:1 1 0;justify-content:center}.couple{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="assets/logo.jpg" alt=""><div><h1>Danh sách khách xác nhận</h1><p>Chỉ cô dâu chú rể có link này – vui lòng không chia sẻ.</p></div></header>
+  <p class="couple" id="cp" hidden></p>
+  <div id="main"></div>
+  <p class="tip">💡 Lưu trang này để xem lại: gửi link vào "Cloud của tôi" trên Zalo, hoặc thêm vào dấu trang của trình duyệt.</p>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const H = location.hash.slice(1), P = new URLSearchParams(H), KEY = /=/.test(H) ? (P.get('k') || '') : H.trim(), NAMES = P.get('n') || '';
+let items = [], filter = 'all', q = '', loading = false, lastAt = 0;
+if (NAMES) { $('#cp').textContent = NAMES; $('#cp').hidden = false; document.title = 'Khách xác nhận · ' + NAMES; }
+
+const people = it => { if (!it.yes) return 0; const m = String(it.cnt || '').match(/\d+/); return m ? Math.max(1, +m[0]) : 1; };
+const side = it => /trai/i.test(it.side) ? 'trai' : /gái|gai/i.test(it.side) ? 'gai' : '';
+const fmt = ts => { const d = new Date(ts), p = n => String(n).padStart(2, '0'); return `${p(d.getHours())}:${p(d.getMinutes())} · ${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`; };
+
+async function api(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' });
+  let j = {}; try { j = await r.json(); } catch (e) { throw new Error('Trang này chỉ chạy trên website thiệp (đã đưa lên Cloudflare).'); }
+  if (!r.ok || !j.ok) throw new Error(j.error || 'Không tải được dữ liệu');
+  return j;
+}
+async function load(silent) {
+  if (loading) return; loading = true;
+  if (!silent && !items.length) $('#main').innerHTML = '<div class="empty">Đang tải danh sách…</div>';
+  try { items = (await api('/api/rsvp/list', { key: KEY })).items || []; lastAt = Date.now(); render(); }
+  catch (e) { if (!silent || !items.length) $('#main').innerHTML = `<div class="err"><b>Chưa xem được danh sách</b>${esc(e.message)}</div>`; }
+  loading = false;
+}
+function render() {
+  const yes = items.filter(i => i.yes), no = items.filter(i => !i.yes);
+  const sum = a => a.reduce((s, i) => s + people(i), 0);
+  const tr = yes.filter(i => side(i) === 'trai'), ga = yes.filter(i => side(i) === 'gai');
+  const hasSide = items.some(i => side(i));
+  const shown = items.filter(i => (filter === 'all' || (filter === 'yes' && i.yes) || (filter === 'no' && !i.yes) || (filter === side(i)))
+    && (!q || (i.name + ' ' + (i.wish || '')).toLowerCase().includes(q)));
+  const chips = [['all', `Tất cả (${items.length})`], ['yes', `Sẽ đến (${yes.length})`], ['no', `Không đến (${no.length})`]]
+    .concat(hasSide ? [['trai', `Nhà trai (${tr.length})`], ['gai', `Nhà gái (${ga.length})`]] : []);
+  if (!$('#stats')) {
+    $('#main').innerHTML = `<div class="stats" id="stats"></div>
+    <div class="bar"><input id="q" type="search" placeholder="Tìm tên khách hoặc lời chúc…">
+      <button class="btn ghost" id="rl">↻ Tải lại</button><button class="btn" id="xl">⬇ Tải file Excel</button></div>
+    <div class="chips" id="chips"></div><p class="upd" id="upd"></p><div class="list" id="list"></div>`;
+    $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+    $('#rl').onclick = () => load();
+    $('#xl').onclick = excel;
+    $('#chips').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render(); } };
+    $('#list').onclick = async e => {
+      const b = e.target.closest('[data-del]'); if (!b) return;
+      const it = items.find(i => String(i.rid) === b.dataset.del);
+      if (!it || !confirm(`Xoá phản hồi của "${it.name}"?`)) return;
+      try { await api('/api/rsvp/del', { key: KEY, rid: it.rid }); items = items.filter(i => i !== it); render(); } catch (er) { alert(er.message); }
+    };
+  }
+  $('#stats').innerHTML = `
+      <div class="st"><b>${items.length}</b><span>Lượt phản hồi</span></div>
+      <div class="st y"><b>${sum(yes)}</b><span>Khách sẽ đến</span><small>${yes.length} lượt xác nhận</small></div>
+      <div class="st n"><b>${no.length}</b><span>Không đến được</span></div>
+      <div class="st"><b>${hasSide ? `${sum(tr)}<span style="font-size:15px;color:var(--muted)"> / </span>${sum(ga)}` : items.filter(i => i.wish).length}</b><span>${hasSide ? 'Nhà trai / Nhà gái' : 'Lời chúc'}</span></div>`;
+  $('#chips').innerHTML = chips.map(([k, t]) => `<button class="chip${filter === k ? ' on' : ''}" data-f="${k}">${t}</button>`).join('');
+  $('#upd').textContent = `Cập nhật lúc ${fmt(lastAt)} · tự cập nhật mỗi phút`;
+  $('#list').innerHTML = shown.length ? shown.map(i => `<div class="it">
+      <h3>${esc(i.name)}</h3><span class="tm">${fmt(i.ts)}</span>
+      <div class="tags"><span class="tg ${i.yes ? 'y' : 'n'}">${i.yes ? '✓ ' : ''}${esc(i.attend || (i.yes ? 'Sẽ đến' : 'Không đến'))}</span>${i.side ? `<span class="tg">Khách ${esc(i.side.toLowerCase())}</span>` : ''}${i.yes && i.cnt ? `<span class="tg">${esc(/người/.test(i.cnt) ? i.cnt : i.cnt + ' người')}</span>` : ''}</div>
+      ${i.wish ? `<p class="wish">${esc(i.wish)}</p>` : ''}<button class="del" data-del="${i.rid}">Xoá</button></div>`).join('')
+      : `<div class="empty">${items.length ? '<b>Không có khách phù hợp</b>Thử bỏ bớt bộ lọc hoặc từ khoá.' : '<b>Chưa có khách nào xác nhận</b>Khi khách bấm "Gửi xác nhận" trên thiệp, tên và lời chúc sẽ hiện ở đây.'}</div>`;
+}
+function excel() {
+  const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = [['Thời gian', 'Tên khách', 'Tham dự', 'Khách của', 'Số người', 'Lời chúc']]
+    .concat(items.map(i => [fmt(i.ts), i.name, i.attend || (i.yes ? 'Sẽ đến' : 'Không đến'), i.side, i.yes ? people(i) : 0, i.wish]));
+  const csv = '﻿' + rows.map(r => r.map(cell).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'danh-sach-khach' + (NAMES ? '-' + NAMES.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() : '') + '.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+if (!/^[A-Za-z0-9]{4,64}$/.test(KEY)) $('#main').innerHTML = '<div class="err"><b>Link quản lý không đúng</b>Hãy mở đúng link quản lý được tạo ở mục "Xác nhận tham dự" của trình tạo thiệp (sao chép đầy đủ, không thiếu ký tự).</div>';
+else { load(); setInterval(() => { if (!document.hidden) load(true); }, 60000); addEventListener('focus', () => { if (Date.now() - lastAt > 15000) load(true); }); }
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /rg.php
+Disallow: /go.php
+
+Sitemap: https://thiepcuoitan.io.vn/sitemap.xml
